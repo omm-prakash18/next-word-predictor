@@ -66,9 +66,10 @@ You will see messages like this in the terminal:
 
 ### Step 3 — Open the React frontend
 
-Add `shakespeare_predictor.jsx` to your React project (Vite or Create React App), then start it:
+The web app lives in `shakespeare-preadictor/`:
 
 ```bash
+cd shakespeare-preadictor
 npm install
 npm run dev
 ```
