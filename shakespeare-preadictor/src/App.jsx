@@ -58,6 +58,8 @@ const App = () => {
   .predictions-header { font-family:'Cinzel',serif;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;display:flex;align-items:center;justify-content:space-between; }
   .pred-list { display:flex;flex-direction:column;gap:10px; }
   .pred-card { background:rgba(0,0,0,0.3);border:1px solid rgba(180,140,60,0.1);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:14px;opacity:0;transform:translateY(10px);animation:fadeUp 0.4s ease forwards;transition:border-color 0.3s,background 0.3s; }
+  .pred-card { width:100%;color:inherit;font:inherit;text-align:left;cursor:pointer; }
+  .pred-card:focus-visible, .btn:focus-visible { outline:2px solid var(--gold-bright);outline-offset:2px; }
   .pred-card:hover { border-color:rgba(201,168,76,0.25);background:rgba(201,168,76,0.04); }
   .pred-rank { font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);min-width:16px;text-align:center; }
   .pred-word { font-family:'Cinzel',serif;font-size:18px;font-weight:600;color:var(--gold-bright);min-width:110px;letter-spacing:0.02em; }
@@ -127,6 +129,11 @@ const App = () => {
     } finally {
       setLoading(false);
     }
+  };
+
+  const pickWord = (word) => {
+    setInput(prev => `${prev.trim()} ${word}`.slice(0, MAX_CHARS));
+    setPredictions(null);
   };
 
   const handleKey = (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); predict(); } };
@@ -200,9 +207,10 @@ const App = () => {
                   </div>
                   <div className="pred-list">
                     {predictions.map((p, i) => (
-                      <PredCard key={i} rank={`#${i + 1}`} word={p.word} prob={p.prob} delay={i * 80} />
+                      <PredCard key={i} rank={`#${i + 1}`} word={p.word} prob={p.prob} delay={i * 80} onPick={pickWord} />
                     ))}
                   </div>
+                  <p className="timestamp">Click a word to add it to your phrase</p>
                   {timestamp && <p className="timestamp">⏱ Predicted at {timestamp}</p>}
                 </>
               )}

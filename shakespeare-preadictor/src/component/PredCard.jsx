@@ -1,6 +1,6 @@
-export default function PredCard({ word, prob, rank, delay }) {
+export default function PredCard({ word, prob, rank, delay, onPick }) {
   return (
-    <div className="pred-card" style={{ animationDelay: `${delay}ms` }}>
+    <button type="button" className="pred-card" onClick={() => onPick(word)} title={`Add "${word}" to your phrase`} style={{ animationDelay: `${delay}ms` }}>
       <span className="pred-rank">{rank}</span>
       <span className="pred-word">{word}</span>
       <div className="pred-bar-wrap">
@@ -9,6 +9,6 @@ export default function PredCard({ word, prob, rank, delay }) {
         </div>
       </div>
       <span className="pred-prob">{prob.toFixed(1)}%</span>
-    </div>
+    </button>
   );
 }
